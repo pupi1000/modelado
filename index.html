@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulaciones — Modelos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="shell">
+  <h1>Simulaciones — Modelos de Simulación</h1>
+  <div class="controls">
+    <div class="seed">
+      <label for="seedGlobal">Semilla (opcional)</label>
+      <input id="seedGlobal" type="number" placeholder="auto" />
+      <button id="btnSeed" class="btn">Usar</button>
+    </div>
+    <button id="toggleTheme" class="btn secondary">☀️ Claro</button>
+  </div>
+</header>
+
+<nav class="tabs shell">
+  <button class="tabBtn active" data-tab="p1">Problema 1</button>
+  <button class="tabBtn" data-tab="p2">Problema 2</button>
+  <button class="tabBtn" data-tab="p3">Problema 3</button>
+  <button class="tabBtn" data-tab="p4">Problema 4</button>
+  <button class="tabBtn" data-tab="p5">Problema 5</button>
+  <button class="tabBtn" data-tab="p6">Problema 6</button>
+</nav>
+
+<main class="shell">
+
+  <section id="p1" class="tab active">
+    <div class="card tilt">
+      <h2>Problema 1 — Optimización de Función</h2>
+      <div class="problem-statement">
+        <p>Encontrar el máximo de la siguiente función:</p>
+        <p><strong>Maximizar Z = 2x₁ + 3x₂ − x₃</strong></p>
+        <p>Sujeto a las siguientes restricciones:</p>
+        <ul>
+          <li>x₁ + x₂ ≥ 2</li>
+          <li>0 ≤ x₁ ≤ 10</li>
+          <li>1 ≤ x₃ ≤ 2</li>
+          <li>x₂ ≥ 0 y es un número <strong>entero</strong>.</li>
+        </ul>
+      </div>
+      <form id="formOpt" class="grid" novalidate>
+        <label>Iteraciones
+          <div class="number-input-wrapper"><input type="number" id="optIters" value="2000" min="1" step="100"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Mostrar mejores k
+          <div class="number-input-wrapper"><input type="number" id="optShow" value="15" min="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <button class="btn">Simular</button>
+      </form>
+      <pre id="outOpt" class="out"></pre>
+      <div class="results-summary" id="summaryOpt"></div>
+    </div>
+  </section>
+
+  <section id="p2" class="tab">
+    <div class="card tilt">
+      <h2>Problema 2 — Juego de un Dado</h2>
+      <div class="problem-statement">
+        <p>Un jugador apuesta a los dados de la siguiente manera: Lanza un dado, si el resultado es un <strong>as (1) o seis (6)</strong> gana <strong>5 Bs.</strong>, caso contrario debe pagar <strong>2 Bs.</strong> por juego perdido.</p>
+        <p>¿Cuál será la ganancia promedio del apostador?</p>
+      </div>
+      <form id="formDado1" class="grid" novalidate>
+        <label>Número de juegos
+          <div class="number-input-wrapper"><input type="number" id="nDado1" value="1000" min="1" step="100"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <button class="btn">Simular</button>
+      </form>
+      <pre id="outDado1" class="out"></pre>
+      <div class="results-summary" id="summaryDado1"></div>
+    </div>
+  </section>
+
+  <section id="p3" class="tab">
+    <div class="card tilt">
+      <h2>Problema 3 — Juego de dos Dados (Suma 7)</h2>
+       <div class="problem-statement">
+        <p>El apostador lanza 2 dados y si saca <strong>7</strong> en la suma de los dos dados gana, caso contrario pierde. El costo del juego es de <strong>2 Bs.</strong> y la perdida de la casa si el jugador gana es de <strong>5 Bs.</strong></p>
+        <p>Simule el juego para N lanzamientos y determine la ganancia neta de la casa.</p>
+      </div>
+      <form id="formDado2" class="grid" novalidate>
+        <label>Lanzamientos
+          <div class="number-input-wrapper"><input type="number" id="nDado2" value="1000" min="1" step="100"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <button class="btn">Simular</button>
+      </form>
+      <pre id="outDado2" class="out"></pre>
+      <div class="results-summary" id="summaryDado2"></div>
+    </div>
+  </section>
+
+  <section id="p4" class="tab">
+    <div class="card tilt">
+      <h2>Problema 4 — Simulación de una Tienda</h2>
+      <div class="problem-statement">
+        <p>Una tienda quiere simular su ganancia diaria. El comportamiento de los clientes es el siguiente:</p>
+        <ul>
+          <li>El número de clientes que llegan cada hora sigue una distribución <strong>Uniforme Discreta</strong> entre 0 y 4.</li>
+          <li>Cada cliente compra un número de artículos según la distribución: P(0)=0.2, P(1)=0.3, P(2)=0.4, P(3)=0.1.</li>
+        </ul>
+        <p>Considere los costos y precios para simular la operación de un día y calcular la ganancia neta.</p>
+      </div>
+      <form id="formTienda" class="grid" novalidate>
+        <label>Horas abiertas
+          <div class="number-input-wrapper"><input type="number" id="NHA" value="10" min="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Costo fijo diario (Bs)
+          <div class="number-input-wrapper"><input type="number" id="CFD" value="300" min="0" step="10"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Costo unitario (Bs)
+          <div class="number-input-wrapper"><input type="number" id="CUA" value="50" min="0" step="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Precio venta (Bs)
+          <div class="number-input-wrapper"><input type="number" id="PVU" value="75" min="0" step="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <button class="btn">Simular</button>
+      </form>
+      <pre id="outTienda" class="out"></pre>
+      <div class="results-summary" id="summaryTienda"></div>
+    </div>
+  </section>
+
+  <section id="p5" class="tab">
+    <div class="card tilt">
+      <h2>Problema 5 — Simulación de una Granja</h2>
+       <div class="problem-statement">
+        <p>Un granjero tiene una gallina que pone huevos a una razón <strong>Poisson con media de 2 huevos/día</strong>. El <strong>20%</strong> de los huevos se rompen, del <strong>30%</strong> de ellos nacen pollos y el resto permanecen como huevos. De los pollos el <strong>20%</strong> muere y el <strong>80%</strong> sobreviven.</p>
+        <p>Simule este sistema durante <strong>300 días</strong> y determine el ingreso del granjero si cada huevo lo vende en <strong>$2</strong> y cada pollo en <strong>$30</strong>.</p>
+      </div>
+      <form id="formGranja" class="grid" novalidate>
+        <label>Días a simular
+            <div class="number-input-wrapper"><input type="number" id="G_dias" value="300" min="1" step="10"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>λ huevos/día
+            <div class="number-input-wrapper"><input type="number" id="G_lambda" value="2" min="0" step="0.1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>% rotos
+            <div class="number-input-wrapper"><input type="number" id="G_pRotos" value="20" min="0" max="100" step="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>% nacen pollos
+            <div class="number-input-wrapper"><input type="number" id="G_pPollos" value="30" min="0" max="100" step="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>% pollos sobreviven
+            <div class="number-input-wrapper"><input type="number" id="G_pSobrev" value="80" min="0" max="100" step="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Precio huevo (Bs)
+            <div class="number-input-wrapper"><input type="number" id="G_ph" value="2" min="0" step="0.1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Precio pollo (Bs)
+            <div class="number-input-wrapper"><input type="number" id="G_pp" value="30" min="0" step="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <button class="btn">Simular</button>
+      </form>
+      <pre id="outGranja" class="out"></pre>
+      <div class="results-summary" id="summaryGranja"></div>
+    </div>
+  </section>
+
+  <section id="p6" class="tab">
+    <div class="card tilt">
+      <h2>Problema 6 — Gestión de Inventario</h2>
+      <div class="problem-statement">
+        <p>La demanda de azúcar sigue una distribución <strong>exponencial con media de 100 Kg/día</strong>. Se revisa el inventario <strong>cada 7 días</strong> para pedir lo necesario para rellenar la bodega de <strong>700 Kg</strong>.</p>
+        <p>La entrega tarda de <strong>1 a 3 días</strong> (uniforme). La demanda no surtida es venta perdida. Costos: ordenar=<strong>100 Bs</strong>, mantener=<strong>0.1 Bs/Kg</strong>, adquirir=<strong>3.5 Bs/Kg</strong>. El precio de venta es <strong>5 Bs/Kg</strong>.</p>
+        <p>Simule <strong>dos meses</strong> para determinar la ganancia neta y la demanda insatisfecha.</p>
+      </div>
+      <form id="formInv" class="grid" novalidate>
+        <label>Días a simular
+            <div class="number-input-wrapper"><input type="number" id="I_dias" value="60" min="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Capacidad (Kg)
+            <div class="number-input-wrapper"><input type="number" id="I_cap" value="700" min="1" step="50"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Demanda media
+            <div class="number-input-wrapper"><input type="number" id="I_media" value="100" min="0" step="10"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Revisión cada (días)
+            <div class="number-input-wrapper"><input type="number" id="I_rev" value="7" min="1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Lead min (días)
+            <div class="number-input-wrapper"><input type="number" id="I_Lmin" value="1" min="0"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Lead max (días)
+            <div class="number-input-wrapper"><input type="number" id="I_Lmax" value="3" min="0"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Costo ordenar
+            <div class="number-input-wrapper"><input type="number" id="I_Corden" value="100" min="0" step="10"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Holding (Bs/Kg·día)
+            <div class="number-input-wrapper"><input type="number" id="I_Chold" value="0.1" min="0" step="0.01"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Costo adquisición
+            <div class="number-input-wrapper"><input type="number" id="I_Cadq" value="3.5" min="0" step="0.1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <label>Precio venta
+            <div class="number-input-wrapper"><input type="number" id="I_P" value="5" min="0" step="0.1"><button type="button" class="stepper-btn stepper-up" aria-label="Incrementar">&#9650;</button><button type="button" class="stepper-btn stepper-down" aria-label="Decrementar">&#9660;</button></div>
+        </label>
+        <button class="btn">Simular</button>
+      </form>
+      <pre id="outInv" class="out"></pre>
+      <div class="results-summary" id="summaryInv"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="shell">
+  <p>© 2025 Modelado y Simulación</p>
+</footer>
+
+<div id="notification-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
